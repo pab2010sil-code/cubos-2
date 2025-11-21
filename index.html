@@ -1,0 +1,79 @@
+
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Ejercicio 3 - Tarjeta 3D</title>
+<style>
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #e0f7fa;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.tarjeta {
+    width: 150px;
+    height: 200px;
+    perspective: 800px;
+}
+
+.tarjeta-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+}
+
+.cara {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: white;
+}
+
+.frente {
+    background-color: green; 
+}
+
+.atras {
+    background-color: orange; 
+    transform: rotateY(180deg);
+}
+</style>
+</head>
+<body>
+
+<div class="tarjeta" id="tarjeta">
+    <div class="tarjeta-inner" id="tarjetaInner">
+        <div class="cara frente">Pasa el mouse</div>
+        <div class="cara atras">Mensaje secreto</div>
+    </div>
+</div>
+
+<script>
+const tarjetaInner = document.getElementById("tarjetaInner");
+
+
+tarjetaInner.addEventListener("mouseover", () => {
+    tarjetaInner.style.transform = "rotateY(180deg)";
+});
+
+
+tarjetaInner.addEventListener("mouseout", () => {
+    tarjetaInner.style.transform = "rotateY(0deg)";
+});
+</script>
+
+</body>
+</html>
